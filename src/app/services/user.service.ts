@@ -21,7 +21,7 @@ export class UserService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
-    return this.http.get<UserInfo>(`${this.configService.apiBaseUrl}/infos`, { headers });
+    return this.http.get<UserInfo>(`${this.configService.apiBaseUrl}/user/infos`, { headers });
   }
 
   getUserRoles(): Observable<Roles[]> {
@@ -29,7 +29,7 @@ export class UserService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
-    return this.http.get<Roles[]>(`${this.configService.apiBaseUrl}/roles`, { headers });
+    return this.http.get<Roles[]>(`${this.configService.apiBaseUrl}/user/roles`, { headers });
   }
 
   getAllUsersWithRoles(): Observable<UserWithRoles[]> {
@@ -37,7 +37,7 @@ export class UserService {
   const headers = new HttpHeaders({
     Authorization: `Bearer ${token}`
   });
-    return this.http.get<UserWithRoles[]>(`${this.configService.apiBaseUrl}/all`, { headers });
+    return this.http.get<UserWithRoles[]>(`${this.configService.apiBaseUrl}/user/all`, { headers });
   }
 
   getUserDetails(id: number): Observable<UserWithRoles> {
@@ -45,7 +45,7 @@ export class UserService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
-    return this.http.get<UserWithRoles>(`${this.configService.apiBaseUrl}/${id}`, { headers });
+    return this.http.get<UserWithRoles>(`${this.configService.apiBaseUrl}/user/${id}`, { headers });
   }
 
 
@@ -54,7 +54,7 @@ export class UserService {
   const headers = new HttpHeaders({
     Authorization: `Bearer ${token}`
   });
-    return this.http.put<UserWithRoles>(`${this.configService.apiBaseUrl}/${id}`, request, { headers });
+    return this.http.put<UserWithRoles>(`${this.configService.apiBaseUrl}/user/${id}`, request, { headers });
   }
 
   deleteUser(id: number): Observable<any> {
@@ -62,7 +62,7 @@ export class UserService {
   const headers = new HttpHeaders({
     Authorization: `Bearer ${token}`
   });
-    return this.http.delete<any>(`${this.configService.apiBaseUrl}/${id}`, { headers });
+    return this.http.delete<any>(`${this.configService.apiBaseUrl}/user/${id}`, { headers });
   }
   
   changeUserPassword(id: number, newPassword: string): Observable<any> {
@@ -72,7 +72,7 @@ export class UserService {
     'Content-Type': 'application/json'
   });
   const body = { newPassword };
-      return this.http.put<any>(`${this.configService.apiBaseUrl}/${id}/change-password`, body, { headers });
+      return this.http.put<any>(`${this.configService.apiBaseUrl}/user/${id}/change-password`, body, { headers });
     }
 
 }

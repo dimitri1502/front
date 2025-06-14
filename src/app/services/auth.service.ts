@@ -17,7 +17,7 @@ export class AuthService {
   constructor(private http: HttpClient, private configService: AppConfigService) {}
 
   login(request: loginRequest): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.configService.apiBaseUrl}/login`, request);
+    return this.http.post<LoginResponse>(`${this.configService.apiBaseUrl}/auth/login`, request);
   }
 
   // Sauvegarder le token dans le stockage local
@@ -57,7 +57,7 @@ export class AuthService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
-    return this.http.post(`${this.configService.apiBaseUrl}/register`, request, { headers });
+    return this.http.post(`${this.configService.apiBaseUrl}/auth/register`, request, { headers });
   }
 
 }
