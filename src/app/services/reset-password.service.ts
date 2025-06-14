@@ -10,10 +10,9 @@ import { AppConfigService } from './app-config.service';
 export class ResetPasswordService {
 
   //private baseUrl = 'https://${server_hostname}/api/auth'; 
-  const configService = new AppConfigService();
 
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private configService: AppConfigService) {}
 
   resetPassword(data: ResetPasswordRequest): Observable<any> {
     const token = localStorage.getItem('token'); // Récupération du JWT

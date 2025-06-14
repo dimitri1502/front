@@ -7,10 +7,9 @@ import { AppConfigService } from './app-config.service';
 })
 export class HelloWorldService {
   //private baseUrl = 'https://${Sserver_hostname}/api';
-  const configService = new AppConfigService();
 
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private configService: AppConfigService) {}
 
   getHelloWorld(): Observable<string> {
     return this.http.get(`${this.configService.apiBaseUrl}/user/hello`, { responseType: 'text' as 'text' });

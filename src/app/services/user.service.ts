@@ -12,10 +12,9 @@ import { AppConfigService } from './app-config.service';
 })
 export class UserService {
   //private baseUrl = 'https://${server_hostname}/api/user'; 
-  const configService = new AppConfigService();
 
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private configService: AppConfigService) {}
 
   getUserInfo(): Observable<UserInfo> {
     const token = localStorage.getItem('token');

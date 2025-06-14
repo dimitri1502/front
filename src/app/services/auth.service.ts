@@ -12,10 +12,9 @@ import {jwtDecode} from 'jwt-decode';
 })
 export class AuthService {
   //private baseUrl = 'https://${server_hostname}/api/auth';
-  const configService = new AppConfigService();
-
+  
   private tokenKey = 'token';
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private configService: AppConfigService) {}
 
   login(request: loginRequest): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.configService.apiBaseUrl}/login`, request);
