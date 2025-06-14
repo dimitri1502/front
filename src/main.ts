@@ -5,6 +5,8 @@ import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { AppConfigService } from './app/services/app-config.service';
+
 
 const configService = new AppConfigService();
 

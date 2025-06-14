@@ -5,12 +5,15 @@ import { UserInfo } from '../models/userInfo';
 import { UserWithRoles } from '../models/userWithRoles';
 import { Roles } from '../models/roles';
 import { UserUpdateRequest } from '../models/UserUpdateRequest';
+import { AppConfigService } from './app/services/app-config.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
   //private baseUrl = 'https://${server_hostname}/api/user'; 
+  const configService = new AppConfigService();
+
 
   constructor(private http: HttpClient) {}
 

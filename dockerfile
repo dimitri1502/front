@@ -1,7 +1,6 @@
 # Stage 1: Build the Angular application
 FROM node:22 AS build
-ARG server_hostname
-ENV server_hostname=$server_hostname
+
 WORKDIR /app
 
 COPY package*.json ./
@@ -21,9 +20,6 @@ RUN npm run build
 
 # Stage 2: Serve the application
 FROM node:22-slim
-
-ARG server_hostname
-ENV server_hostname=$server_hostname
 
 WORKDIR /app
 

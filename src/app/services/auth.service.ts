@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { LoginResponse } from '../models/loginResponse'; 
 import { loginRequest } from '../models/loginRequest';
 import { registerRequest } from '../models/registerRequest';
-
+import { AppConfigService } from './app/services/app-config.service';
 import {jwtDecode} from 'jwt-decode';
 
 @Injectable({
@@ -12,6 +12,8 @@ import {jwtDecode} from 'jwt-decode';
 })
 export class AuthService {
   //private baseUrl = 'https://${server_hostname}/api/auth';
+  const configService = new AppConfigService();
+
   private tokenKey = 'token';
   constructor(private http: HttpClient) {}
 
@@ -56,7 +58,7 @@ export class AuthService {
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
     });
-    return this.http.post(`${this.baseUrl}/register`, request, { headers });
+    return this.http.post(`${this.configService.apiBaseUrl}/register`, request, { headers });
   }
 
 }
