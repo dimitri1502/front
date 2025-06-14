@@ -1,0 +1,23 @@
+<app-header></app-header>
+
+<div class="bg-gray-9 text-gray-900 flex items-center justify-center min-h-screen p-6">
+  <main class="w-full max-w-6xl px-4">
+    <div
+      role="button"
+      tabindex="0"
+      (click)="navigateToAdmin()"
+      class="group cursor-pointer bg-white rounded-xl shadow-md hover:shadow-2xl transform hover:-translate-y-1 transition-transform duration-300 max-w-md mx-auto p-8 flex flex-col items-center text-center focus:outline-none focus:ring-4 focus:ring-indigo-300"
+      aria-label="Accéder à l'administration"
+      id="admin-card"
+    >
+      <!-- Heroicons gear svg -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-6 text-indigo-600 group-hover:text-indigo-700 transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+      <h1 class="text-5xl font-extrabold text-gray-900 mb-2 select-none">Administration</h1>
+      <p class="text-gray-600 text-lg max-w-xs select-none">Gérez vos paramètres et utilisateurs en toute simplicité</p>
+    </div>
+  </main>
+</div>
+
