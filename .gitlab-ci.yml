@@ -14,7 +14,8 @@ docker-build:
     DOCKER_DEBUG: "1"
     CI_REGISTRY: "gitlab.kopsengineering.com:5050"
   script:
-    - echo "{ \"apiBaseUrl\": \"$SERVER_HOSTNAME\" }" > /src/assets/config.json
+    - 'config="{\"apiBaseUrl\": \"${SERVER_HOSTNAME}\"}"'
+    - echo "$config" > /src/assets/config.json
     - cat /src/assets/config.json 
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - docker build -t $CI_REGISTRY/ksoft/frontend .
