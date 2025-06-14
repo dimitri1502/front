@@ -6,11 +6,11 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class HelloWorldService {
-  private baseUrl = 'https://${Sserver_hostname}/api';
+  //private baseUrl = 'https://${Sserver_hostname}/api';
 
   constructor(private http: HttpClient) {}
 
   getHelloWorld(): Observable<string> {
-    return this.http.get(`${this.baseUrl}/user/hello`, { responseType: 'text' as 'text' });
+    return this.http.get(`${this.configService.apiBaseUrl}/user/hello`, { responseType: 'text' as 'text' });
   }
 }

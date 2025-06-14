@@ -11,12 +11,12 @@ import {jwtDecode} from 'jwt-decode';
   providedIn: 'root'
 })
 export class AuthService {
-  private baseUrl = 'https://${server_hostname}/api/auth';
+  //private baseUrl = 'https://${server_hostname}/api/auth';
   private tokenKey = 'token';
   constructor(private http: HttpClient) {}
 
   login(request: loginRequest): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.baseUrl}/login`, request);
+    return this.http.post<LoginResponse>(`${this.configService.apiBaseUrl}/login`, request);
   }
 
   // Sauvegarder le token dans le stockage local

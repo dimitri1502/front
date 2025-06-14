@@ -23,6 +23,6 @@ export class ResetPasswordService {
       Authorization: `Bearer ${token}`
     });
 
-    return this.http.post(`${this.baseUrl}/reset-password`, data, { headers });
+    return this.http.post(`${this.configService.apiBaseUrl}/reset-password`, data, { headers });
   }
 }
