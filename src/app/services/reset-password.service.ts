@@ -8,7 +8,7 @@ import { ResetPasswordRequest } from '../models/ResetPasswordRequest';
 })
 export class ResetPasswordService {
 
-  private baseUrl = 'https://${SERVER_HOSTNAME}/api/auth'; 
+  private baseUrl = 'https://${server_hostname}/api/auth'; 
 
   constructor(private http: HttpClient) {}
 

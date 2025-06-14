@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class HelloWorldService {
-  private baseUrl = 'https://${SERVER_HOSTNAME}/api';
+  private baseUrl = 'https://${Sserver_hostname}/api';
 
   constructor(private http: HttpClient) {}
 

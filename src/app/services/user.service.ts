@@ -10,7 +10,7 @@ import { UserUpdateRequest } from '../models/UserUpdateRequest';
   providedIn: 'root'
 })
 export class UserService {
-  private baseUrl = 'https://${SERVER_HOSTNAME}/api/user'; 
+  private baseUrl = 'https://${server_hostname}/api/user'; 
 
   constructor(private http: HttpClient) {}
 

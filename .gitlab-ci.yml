@@ -14,7 +14,7 @@ docker-build:
     DOCKER_DEBUG: "1"
     CI_REGISTRY: "gitlab.kopsengineering.com:5050"
   script:
-    - echo "SERVER_HOSTNAME=$SERVER_HOSTNAME" > ./.env
+    - echo "server_hostname=$SERVER_HOSTNAME" > ./.env
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
     - |
       args=""
