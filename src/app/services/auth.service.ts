@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 import { LoginResponse } from '../models/loginResponse'; 
 import { loginRequest } from '../models/loginRequest';
 import { registerRequest } from '../models/registerRequest';
-import { AppConfigService } from './app/services/app-config.service';
+import { AppConfigService } from './app-config.service';
 import {jwtDecode} from 'jwt-decode';
 
 @Injectable({

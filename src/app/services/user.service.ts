@@ -5,7 +5,7 @@ import { UserInfo } from '../models/userInfo';
 import { UserWithRoles } from '../models/userWithRoles';
 import { Roles } from '../models/roles';
 import { UserUpdateRequest } from '../models/UserUpdateRequest';
-import { AppConfigService } from './app/services/app-config.service';
+import { AppConfigService } from './app-config.service';
 
 @Injectable({
   providedIn: 'root'
